@@ -2,6 +2,7 @@
 
 # JS files ignored, Vercel builds everything
 **/*.js
+!rollup.*.config.js
 # dependencies
 /node_modules
 /.pnp
