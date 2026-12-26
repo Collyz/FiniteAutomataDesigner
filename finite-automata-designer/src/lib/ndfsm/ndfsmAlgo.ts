@@ -222,6 +222,10 @@ export async function ndfsmAlgo(input: string, step: WalkStep | null){
       epsilonTransitions(state, nextPointers, epsilonArrows);
     }
 
+    if(nextPointers.size === 0){
+      break;
+    }
+
     // Walkthrough: show the transitions taken and the states they reach, then
     // any epsilon arrows followed and the full set of active states they lead to
     if(step){
