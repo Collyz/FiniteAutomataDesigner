@@ -15,6 +15,7 @@ import ToastHost from "../components/misc/ToastHost";
 import { showToast } from "@/lib/toast";
 import ProjectGrid from "../components/projects/ProjectGrid";
 import Loading from "../components/misc/Loading";
+import CreateProjectButton from "../components/projects/CreateProjectButton";
 
 export default function AutomataPage() {
   const [machines, setMachines] = useState<FiniteAutomaton[]>([]);
@@ -115,6 +116,10 @@ export default function AutomataPage() {
                     <h1 className="text-4xl font-bold text-gray-800">
                         My Projects
                     </h1>
+
+                    <CreateProjectButton 
+                        handleCreateProject={() => {}}
+                    />
                 </div>
 
                 <div className="flex items-center justify-between gap-4 pb-4 mb-8 rounded-xl bg-white p-4 shadow">
