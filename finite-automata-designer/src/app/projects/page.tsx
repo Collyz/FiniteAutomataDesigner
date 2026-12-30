@@ -16,12 +16,14 @@ import { showToast } from "@/lib/toast";
 import ProjectGrid from "../components/projects/ProjectGrid";
 import Loading from "../components/misc/Loading";
 import CreateProjectButton from "../components/projects/CreateProjectButton";
+import { CreateProjectModal } from "../components/projects/CreateProjectModal";
 
 export default function AutomataPage() {
   const [machines, setMachines] = useState<FiniteAutomaton[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingProject, setDeletingProject] = useState<FiniteAutomaton | null>(null);
   const [editingProject, setEditingProject] = useState<FiniteAutomaton | null>(null);
+  const [creatingProject, setCreatingProject] = useState<boolean>(false);
   const [searchTerms, setSearchTerms] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortBy>("updated_at");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
@@ -102,6 +104,10 @@ export default function AutomataPage() {
     }
   };
 
+  const handleCreate = () => {
+    setCreatingProject(true);
+  };
+
   if (loading) {
     return <Loading />;
   }
@@ -118,7 +124,7 @@ export default function AutomataPage() {
                     </h1>
 
                     <CreateProjectButton 
-                        handleCreateProject={() => {}}
+                        handleCreateProject={handleCreate}
                     />
                 </div>
 
@@ -147,6 +153,7 @@ export default function AutomataPage() {
                   visibleProjects={visibleProjects}
                   onDelete={setDeletingProject}
                   onEdit={setEditingProject}
+                  onCreate={handleCreate}
                 />
             </div>
 
@@ -165,6 +172,12 @@ export default function AutomataPage() {
                     initialDescription={editingProject.description}
                     onSave={handleEdit}
                     onClose={() => setEditingProject(null)}
+                />
+            }
+
+            { creatingProject && 
+                <CreateProjectModal 
+                    onClose={() => setCreatingProject(false)}
                 />
             }
         </main>
