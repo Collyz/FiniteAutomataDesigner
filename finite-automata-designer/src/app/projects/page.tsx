@@ -125,6 +125,7 @@ export default function AutomataPage() {
 
                     <CreateProjectButton 
                         handleCreateProject={handleCreate}
+                        hide={machines.length === 0}
                     />
                 </div>
 
