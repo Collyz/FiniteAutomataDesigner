@@ -15,12 +15,15 @@ import ToastHost from "../components/misc/ToastHost";
 import { showToast } from "@/lib/toast";
 import ProjectGrid from "../components/projects/ProjectGrid";
 import Loading from "../components/misc/Loading";
+import CreateProjectButton from "../components/projects/CreateProjectButton";
+import { CreateProjectModal } from "../components/projects/CreateProjectModal";
 
 export default function AutomataPage() {
   const [machines, setMachines] = useState<FiniteAutomaton[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingProject, setDeletingProject] = useState<FiniteAutomaton | null>(null);
   const [editingProject, setEditingProject] = useState<FiniteAutomaton | null>(null);
+  const [creatingProject, setCreatingProject] = useState<boolean>(false);
   const [searchTerms, setSearchTerms] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortBy>("updated_at");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
@@ -101,6 +104,10 @@ export default function AutomataPage() {
     }
   };
 
+  const handleCreate = () => {
+    setCreatingProject(true);
+  };
+
   if (loading) {
     return <Loading />;
   }
@@ -115,6 +122,11 @@ export default function AutomataPage() {
                     <h1 className="text-4xl font-bold text-gray-800">
                         My Projects
                     </h1>
+
+                    <CreateProjectButton 
+                        handleCreateProject={handleCreate}
+                        hide={machines.length === 0}
+                    />
                 </div>
 
                 <div className="flex items-center justify-between gap-4 pb-4 mb-8 rounded-xl bg-white p-4 shadow">
@@ -142,6 +154,7 @@ export default function AutomataPage() {
                   visibleProjects={visibleProjects}
                   onDelete={setDeletingProject}
                   onEdit={setEditingProject}
+                  onCreate={handleCreate}
                 />
             </div>
 
@@ -160,6 +173,12 @@ export default function AutomataPage() {
                     initialDescription={editingProject.description}
                     onSave={handleEdit}
                     onClose={() => setEditingProject(null)}
+                />
+            }
+
+            { creatingProject && 
+                <CreateProjectModal 
+                    onClose={() => setCreatingProject(false)}
                 />
             }
         </main>

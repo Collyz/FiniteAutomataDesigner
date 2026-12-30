@@ -2,12 +2,14 @@
 
 import { FiniteAutomaton } from "@/lib/shared/types";
 import ProjectCard from "./ProjectCard";
+import CreateProjectButton from "./CreateProjectButton";
 
 interface ProjectGridProps{
     totalProjects: number;
     visibleProjects: FiniteAutomaton[];
     onDelete: (project: FiniteAutomaton) => void;
     onEdit: (project: FiniteAutomaton) => void;
+    onCreate: () => void;
 }
 
 export default function ProjectGrid({
@@ -15,6 +17,7 @@ export default function ProjectGrid({
     visibleProjects,
     onDelete,
     onEdit,
+    onCreate,
 }: ProjectGridProps){
 
     if(totalProjects === 0){
@@ -24,9 +27,13 @@ export default function ProjectGrid({
                     No Projects Yet
                 </h2>
 
-                <p className="text-gray-500">
+                <p className="text-gray-500 mb-6">
                     Create your first automaton to get started.
                 </p>
+
+                <CreateProjectButton
+                    handleCreateProject={onCreate}
+                />
             </div>
         );
     }
